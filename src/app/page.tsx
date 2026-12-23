@@ -1,3 +1,7 @@
+"use client";
+
+import { useState } from "react";
+
 type CatalogItem = {
   title: string;
   subtitle: string;
@@ -69,6 +73,7 @@ const catalogs: CatalogItem[] = [
 ];
 
 export default function Home() {
+  const [columns, setColumns] = useState<1 | 2>(2);
   return (
     <main>
       <section className="hero-wrap" id="top">
@@ -92,10 +97,20 @@ export default function Home() {
 
           <div className="catalogs-header">
             <h2>Our Catalogs</h2>
-            <span className="catalogs-count">{catalogs.length} catalogs</span>
+            <div className="catalogs-header-tools">
+              <span className="catalogs-count">{catalogs.length} catalogs</span>
+              <div className="catalog-layout-switch" role="group" aria-label="Catalog layout">
+                <button type="button" aria-label="Show one column" aria-pressed={columns === 1} onClick={() => setColumns(1)}>
+                  <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><rect x="3" y="3" width="14" height="6" rx="1" /><rect x="3" y="11" width="14" height="6" rx="1" /></svg>
+                </button>
+                <button type="button" aria-label="Show two columns" aria-pressed={columns === 2} onClick={() => setColumns(2)}>
+                  <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><rect x="3" y="3" width="6" height="6" rx="1" /><rect x="11" y="3" width="6" height="6" rx="1" /><rect x="3" y="11" width="6" height="6" rx="1" /><rect x="11" y="11" width="6" height="6" rx="1" /></svg>
+                </button>
+              </div>
+            </div>
           </div>
 
-          <div className="catalogs-grid">
+          <div className={`catalogs-grid catalogs-grid--${columns}`}>
             {catalogs.map((item) => (
               <article className="catalog-card" key={item.title}>
                 <div className="catalog-card-image">
